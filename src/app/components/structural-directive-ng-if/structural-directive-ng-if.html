@@ -1,0 +1,234 @@
+<div class="row">
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 1</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create 2 Radio Button for male & female
+                </li>
+                <li>
+                    If male selected Show "You Have selected Male"
+                </li>
+                <li>
+                    If feMale selected Show "You Have selected Female"
+                </li>
+
+            </ul>
+            <input type="radio" name="radio" [(ngModel)]="selectedRadio" value="male"> Male
+            <input type="radio" name="radio" [(ngModel)]="selectedRadio" value="female"> Female
+            <p *ngIf="selectedRadio!==''" [class]="selectedRadio=='male'?'text-success':'text-danger'">
+                {{selectedRadio=='male'?"you selected male":"you selected female"}}</p>
+            {{selectedRadio}}
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 2</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Show Product Category in 3 Div
+                </li>
+                <li>
+                    On click of div - store selected category in a variable
+                </li>
+                <li>
+                    show selected Companies of selected category
+                </li>
+
+            </ul>
+            <button class="btn btn-success" (click)="onSelectMobiles()">Mobile</button>
+            <button class="btn btn-danger" (click)="onSelectLaptop()">Laptop</button>
+            <button class="btn btn-primary" (click)="onSelectCamera()">Camera</button>
+
+            @if(selectedvalue=='mobile'){
+            <ul>
+                @for (item of mobiles; track $index) {
+                <li>{{item}}</li>
+                }
+            </ul>
+            }@else if (selectedvalue=='laptop') {
+            <ul>
+                @for (item of laptops; track $index) {
+                <li>{{item}}</li>
+                }
+            </ul>
+            }@else if (selectedvalue=='camera') {
+            <ul>
+                @for (item of camera; track $index) {
+                <li>{{item}}</li>
+                }
+            </ul>
+            }@else{
+            <p>Please clcik any product category</p>
+            }
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 4</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    create full name from first name & last name
+                </li>
+                <li>
+                    if state other selected - show other textbox likewise city also
+                </li>
+                <li>
+                    on checkbox check ..show selected div as per value selected
+                </li>
+                <li>
+                    instead of checkbox you can use radio button as well
+                </li>
+
+            </ul>
+
+            Firt name <input class="form-control w-20" type="text" [(ngModel)]="firstName"
+                placeholder="enter first name"><br>
+            Last name <input class="form-control" type="text" [(ngModel)]="lastName" placeholder="enter last name"
+                (input)="onFullName()"> <br>
+            Full name <input class="form-control" type="text" [(ngModel)]="fullName"><br>
+
+            State <select class="form-select" name="" id="" [(ngModel)]="selectedstate">
+                <option value="" selected>choose state</option>
+                @for (state of stateList; track $index) {
+                <option>{{state}}</option>
+                }
+            </select>
+            <div *ngIf="selectedstate=='other'">
+                State
+                <input type="text" [(ngModel)]="otherState">
+            </div>
+            City <select class="form-select mb-2" name="" id="" [(ngModel)]="selectedCity">
+                <option value="" selected>choose City</option>
+                @for (city of cityList; track $index) {
+                <option>{{city}}</option>
+                }
+            </select>
+            <div *ngIf="selectedCity=='other'">
+                City
+                <input type="text" [(ngModel)]="otherCity">
+            </div>
+            <p class="txet-center">Who are you...?</p>
+
+            <input type="checkbox" [checked]="selectedCheckBox=='Teacher'" (change)="selectedCheckBox='Teacher'"
+                value="Teacher">Teacher
+            <input type="checkbox" [checked]="selectedCheckBox=='Sport'" (change)="selectedCheckBox='Sport'">Sport
+            <input type="checkbox" [checked]="selectedCheckBox=='Musician Person'"
+                (change)="selectedCheckBox='Musician Person'">Musician Person
+
+            <br>
+
+            @if (selectedCheckBox=='Teacher') {
+            Subjects you acn Teach
+            <textarea rows="3" style="width: 100%;" name="" id="" placeholder="Enter subjects"
+                [(ngModel)]="teacherSubjects"></textarea>
+            Highest education
+            <input class="form-control" type="text" placeholder="Enter highest education"
+                [(ngModel)]="teacherEducation">
+            Age
+            <input class="form-control" type="text" placeholder="enter age" [(ngModel)]="teacherAge">
+            }@else if (selectedCheckBox=='Sport') {
+            Sports you are good at
+            <textarea rows="3" style="width: 100%;" name="" id="" placeholder="Enter sports"
+                [(ngModel)]="sports"></textarea>
+            Height
+            <input class="form-control" type="text" placeholder="Enter height" [(ngModel)]="height">
+            Weight
+            <input class="form-control" type="text" placeholder="enter weight" [(ngModel)]="weight">
+            }@else if (selectedCheckBox=='Musician Person') {
+            Instrument you play
+            <textarea rows="3" style="width: 100%;" name="" id="" placeholder="Enter instruments"
+                [(ngModel)]="instruments"></textarea>
+            Any major achivement
+            <textarea rows="3" style="width: 100%;" name="" id="" placeholder="Enter achivements"
+                [(ngModel)]="achievements"></textarea>
+            }
+
+            <p *ngIf="errorMessage" class="text-danger">
+                {{errorMessage}}
+            </p>
+
+            <p *ngIf="successMessage" class="text-success">
+                {{successMessage}}
+            </p>
+
+            <button class="btn btn-primary" (click)="submitForm()">
+                Submit Form
+            </button>
+        </div>
+    </div>
+    <div class="col-12 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 5</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create a student array with name, age, attendance, gender, isIndian fields.
+                </li>
+                <li>
+                    Show data in a table format.
+                </li>
+                <li>
+                    If age is less than 50, show "Low"; if gender is "M", show "Male", otherwise "Female"; if isIndian
+                    is true, show "Indian", otherwise "Foreigner".
+                </li>
+
+            </ul>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td>sr No</td>
+                        <td>name</td>
+                        <td>age</td>
+                        <td>attendance</td>
+                        <td>gender</td>
+                        <td>isIndian</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (student of studentList; track $index) {
+                    <tr>
+                        <td>{{$index+1}}</td>
+                        <td>{{student.name}}</td>
+                        @if (student.age>50) {
+                        <td>{{student.age}}</td>
+                        }@else {
+                        <td>Low</td>
+                        }
+                        @if (student.attendance<50) { <td>{{student.attendance}} - Low</td>
+                            }@else if (student.attendance>=50 && student.attendance<80) { <td>{{student.attendance}} -
+                                Medium</td>
+                                }@else() {
+                                <td>{{student.attendance}} - High</td>
+                                }
+                                @if (student.gender=='M') {
+                                <td>Male</td>
+                                }@else {
+                                <td>Female</td>
+                                }
+                                @if (student.isIndian) {
+                                    <td>Indian</td>
+                                }@else {
+                                    <td>Foreigner</td>
+                                }
+                                
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
