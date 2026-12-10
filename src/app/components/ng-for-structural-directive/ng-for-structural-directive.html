@@ -1,0 +1,226 @@
+<div class="row">
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 1</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    on add btn click Entered City Should be added to dropdown option
+                </li>
+                <li>
+                    after adding city - textbox Should be empty
+                </li>
+                <li>
+                    Show count of Added Cities beside dropdown
+                </li>
+                <li>
+                    if Entered city is already added in dropdown show error that city already present
+                </li>
+
+            </ul>
+
+            <input type="text" class="form-control" [(ngModel)]="newCity">
+            <button class="btn btn-success" (click)="onAddCity()">add City</button>
+
+            <select class="form-select" name="" id="">
+                <option value="">Select city</option>
+                @for (city of cityList; track $index) {
+                <option>{{city}}</option>
+                }
+            </select>
+            <p class="text-success">Total city added : {{cityList.length}}</p>
+
+            <p class="text-danger" *ngIf="errorMessage">
+                {{errorMessage}}
+            </p>
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 2</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create an Array of string for Languages with 5 Langugaes
+                </li>
+                <li>
+                    using ngfor show languages in button
+                </li>
+                <li>
+                    on click of that button make it selected and add green color
+                </li>
+
+            </ul>
+            @for (language of languages; track $index) {
+            <button class="btn  m-2"
+                [ngClass]="selectedLanguage==language?'btn-success border border-danger':'btn-primary'"
+                (click)="onSelectlanguage(language)">{{language}}</button>
+            }
+
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 3</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    on Print btn click Show table of entered No into html table like below
+                </li>
+                <li>
+                    If textbox is empty show alert To Enter Value
+                </li>
+            </ul>
+
+            <input type="text" [(ngModel)]="inputNumber" placeholder="enter Number">
+
+            <button (click)="onPrintTable()">Print table</button>
+
+            <table class="table table-bordered">
+                <tbody>
+                    @for (item of tableArray; track $index) {
+                    <tr>
+                        <td>{{item}}</td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 4</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create City Array Bind that to Dropdown
+                </li>
+
+            </ul>
+            <div class="mb-3">
+                <label class="form-label">Select From Station</label>
+
+                <select class="form-select" [(ngModel)]="fromStation">
+                    <option value="">Select From Station</option>
+
+                    @for (city of cityList1; track $index) {
+                    <option [value]="city">{{ city }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select To Station</label>
+
+                <select class="form-select" [(ngModel)]="toStation">
+                    <option value="">Select To Station</option>
+
+                    @for (city of cityList1; track $index) {
+                    <option [value]="city">{{ city }}</option>
+                    }
+                </select>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="col-6 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 5</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    create array of object with fields URL, Text use ngFor to Display records in table
+                </li>
+                <li>
+                    show Sr No in 1st TD by using index property from ngFor
+                </li>
+                <li>
+                    add bg-success class to 1st record using first property from ngFor
+                </li>
+                <li>
+                    add bg-danger class to last record using last property from ngFor
+                </li>
+            </ul>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td>Sr no</td>
+                        <td>Page Url</td>
+                        <td>Link Text</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (pageObj of pageList; track $index; let isFirst = $first ;let isLast=$last) {
+
+                    <tr [class.table-success]="isFirst" [class.table-danger]="isLast">
+                        <td>{{$index+1}}</td>
+                        <td>{{pageObj.pageUrl}}</td>
+                        <td>{{pageObj.linkText}}</td>
+                    </tr>
+
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <div class="col-6 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 5</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create City And State Array Bind that to Dropdown
+                </li>
+                <li>
+                    City Array Fileds: cityId, CityName & stateArray fileds stateId, StateName
+                </li>
+                <li>
+                    on Get Data btn click..show selected city and state id in span tag
+                </li>
+            </ul>
+
+            Select State
+            <select class="form-select" name="" id="" [(ngModel)]="selectedStaetId" (change)="onStateSelect()">
+
+                @for (stateObj of stateArray; track $index) {
+                <option value={{stateObj.stateId}}>{{stateObj.stateName}}</option>
+                }
+
+            </select>
+
+            Select City
+            <select class="form-select" name="" id="" [(ngModel)]="selectedCityId" (change)="onCitySelect()">
+
+                @for (cityObj of newCityList; track $index) {
+                <option value={{cityObj.cityId}}>{{cityObj.cityName}}</option>
+                }
+
+            </select>
+
+            <span>Selected state :{{selectedStaetId}}</span> <br>
+            <span>Selected City :{{selectedCityIndex}}</span>
+
+
+        </div>
+    </div>
+</div>
