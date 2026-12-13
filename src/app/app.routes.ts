@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { StructuralDirectiveNgIf } from './components/structural-directive-ng-if/structural-directive-ng-if';
 import { PageNotFound } from './components/page-not-found/page-not-found';
 import { NgForStructuralDirective } from './components/ng-for-structural-directive/ng-for-structural-directive';
+import { NgClassAttributeDirective } from './components/ng-class-attribute-directive/ng-class-attribute-directive';
 
 export const routes: Routes = [
     {
@@ -17,6 +18,12 @@ export const routes: Routes = [
         path:"ngFor",
         component:NgForStructuralDirective
     },
+      {
+        path:"ngClass",
+        component:NgClassAttributeDirective
+    },
+
+
     {
         path:"**",
         component:PageNotFound
