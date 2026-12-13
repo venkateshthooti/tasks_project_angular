@@ -1,0 +1,214 @@
+<div class="row">
+
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 1</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    create a varible and store class into it
+                </li>
+                <li>
+                    on page load add that class to a div tag
+                </li>
+
+            </ul>
+
+            <div [ngClass]="div1Class">
+                div1
+            </div>
+
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 2</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    create a varible and store class into it
+                </li>
+                <li>
+                    create 1 button with name toggle class
+                </li>
+                <li>
+                    on click of button add "bg-success" class to div and again if we click add "bg-danger" class
+                </li>
+
+            </ul>
+
+            <div [ngClass]="div2Class?'bg-success':'bg-danger'">
+                div2
+            </div>
+            <button (click)="onClickToggle()" class="btn btn-success">Toggle class</button>
+
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 3</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    on success btn click add bg-success class & on danger add bg-danger
+                </li>
+                <li>
+                    add button with some languages -on click of language make it selected
+                </li>
+
+            </ul>
+            <div class="row">
+                <div class="col-6">
+
+                    <div [ngClass]="div3Class">
+                        div3
+                    </div>
+                    <button (click)="onSuccess()" class="btn btn-success">Success</button>
+                    <button (click)="onDanger()" class="btn btn-danger">Danger</button>
+                </div>
+                <div class="col-6">
+                    @for (language of languages; track $index) {
+                    <button class="btn" (click)="onLanguageSelect(language)"
+                        [ngClass]="selectedLanguage==language?'btn-success ':'btn-outline-success'">{{language}}</button>
+
+                    }
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 4</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    on add btn add col-7 class to first div & show 2nd div
+                </li>
+                <li>
+                    on close btn add class col-12 to first div and hide 2nd div
+                </li>
+
+            </ul>
+            <div class="row">
+                <div class="col-6" [ngClass]="isformVisible?'col-6':'col-12'">
+                    <div class="card">
+                        <div class="card-header bg-success">
+                            <div>
+                                <button (click)="onAddForm()">Add</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>sr no</th>
+                                        <th>Name</th>
+                                        <th>id</th>
+                                        <th>Salary</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                @if (isformVisible) {
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-header bg-success">
+                            <button (click)="onCloseForm()">Close</button>
+                        </div>
+                        <div class="card-body">
+                            <form action="">
+                                name :
+                                <input type="text" placeholder="first name">
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+                }
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <div class="col-3 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 5</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    Create array of students with fields studId, name, isActive, gender,state
+                </li>
+                <li>
+                    using ngfor show array into table
+                </li>
+                <li>
+                    At a time Only One Row Shoube be selected-
+                </li>
+                <li>
+                    On click of TR we have to add "bg-secondary" class to that tr- See Ex below
+                </li>
+
+            </ul>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr no</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (student of studentList; track $index) {
+                    <tr (click)="onTRselect($index)" [ngClass]="selectedTrIndex==$index?'bg-secondary':''">
+                        <td  [ngClass]="selectedTrIndex==$index?'bg-danger':''">{{student.srNo}}</td>
+                        <td  [ngClass]="selectedTrIndex==$index?'bg-danger':''">{{student.name}}</td>
+                        <td  [ngClass]="selectedTrIndex==$index?'bg-danger':''">{{student.gender}}</td>
+                        <td  [ngClass]="selectedTrIndex==$index?'bg-danger':''">{{student.state}}</td>
+                    </tr>
+
+                    }
+
+                </tbody>
+            </table>
+
+
+
+        </div>
+    </div>
+
+
+
+</div>
