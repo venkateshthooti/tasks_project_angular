@@ -1,0 +1,72 @@
+<div class="row">
+    <div class="col-6 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 1</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                    On success btn click add bg-success class & on danger add bg-danger
+                </li>
+                <li>
+                    On Circle btn add dynamic class with styles
+                </li>
+                <li>
+                    Show count of Added Cities beside dropdown
+                </li>
+
+            </ul>
+            <div class="row">
+                <div class="col-6">
+                    <div [ngStyle]="bgColor">
+                        Div 1
+                    </div>
+                    <button class="btn btn-success" (click)="onSuccess()">Success</button>
+                    <button class="btn btn-danger" (click)="onDanger()">Danger</button>
+                </div>
+                <div class="col-6">
+                    <div [ngStyle]="circleProperties">Div 2</div>
+                    <input type="text" [(ngModel)]="width" class="form-control" placeholder="width">
+                    <input type="text" [(ngModel)]="height" class="form-control" placeholder="hieght">
+                    <input type="text" [(ngModel)]="radius" class="form-control" placeholder="border radius">
+                    <input type="color" [(ngModel)]="color" class="form-control">
+
+                    <button class="btn btn-success" (click)="onCreatecircle()">Create circle</button>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+    <div class="col-6 card bg-light h-100">
+        <div class="card-header bg-warning">
+            <h3 class="text-primary">Task 2</h3>
+        </div>
+        <div class="card-body">
+
+            <ul>
+                <li>
+                   Create Bootstrap progress bar
+                </li>
+                <li>
+                    Add width dynamically to progress bar by reading value from textbox
+                </li>
+
+            </ul>
+         
+            <div class="outer">
+                <div class="inner" [style.width.%]="percentageWidth"></div>
+            </div>
+            <input type="text" placeholder="enter % value" (input)="onInput()" [(ngModel)]="inputWidth">
+
+
+
+
+
+        </div>
+    </div>
+</div>
