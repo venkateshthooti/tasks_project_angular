@@ -1,0 +1,78 @@
+<div class="container py-4">
+  <div class="customer-form card mx-auto">
+    <div class="card-header d-flex justify-content-between">
+      <h2 class="h5 mb-0">Create Customer</h2>
+      <button class="btn btn-warning" (click)="goBack()">Go back</button>
+    </div>
+
+    <div class="card-body">
+      <form #customerform="ngForm">
+        <div class="mb-3">
+          <label for="customerName" class="form-label">Customer Name</label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            class="form-control"
+            placeholder="Enter customer name"
+            [(ngModel)]="customerObj.customerName"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="customerCity" class="form-label">Customer City</label>
+          <input
+            id="customerCity"
+            name="customerCity"
+            type="text"
+            class="form-control"
+            placeholder="Enter city"
+            [(ngModel)]="customerObj.customerCity"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="mobileNo" class="form-label">Mobile Number</label>
+          <input
+            id="mobileNo"
+            name="mobileNo"
+            type="tel"
+            class="form-control"
+            placeholder="Enter mobile number"
+            [(ngModel)]="customerObj.mobileNo"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-control"
+            placeholder="Enter email address"
+            [(ngModel)]="customerObj.email"
+            required
+          />
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="reset" class="btn btn-outline-secondary" (click)="onClear()">Clear</button>
+          @if (customerObj.customerId == 0) {
+            <button type="submit" class="btn btn-primary" (click)="onCreatecustomer()">
+              Create Customer
+            </button>
+          } @else {
+            <button type="submit" [disabled]="customerform.pristine" class="btn btn-warning" (click)="onUpdatecustomer()">
+              update Customer
+            </button>
+            --is pristine : {{customerform.pristine}}
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

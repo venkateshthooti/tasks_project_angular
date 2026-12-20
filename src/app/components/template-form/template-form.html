@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="card">
+    <div class="card-header bg-warning d-flex justify-content-between">
+        <label for="">Customer List</label>
+        <button for="" class="btn btn-secondary" (click)="navigateCustomer()">Create customer</button>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>customerName</th>
+            <th>customerCity</th>
+            <th>mobileNo</th>
+            <th>email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of customerList(); track $index) {
+            <tr>
+              <td>{{ customer.customerName }}</td>
+              <td>{{ customer.customerCity }}</td>
+              <td>{{ customer.mobileNo }}</td>
+              <td>{{ customer.email }}</td>
+              <td>
+                <button class="btn btn-warning" (click)="onEdit(customer)">Edit</button>
+                <button class="btn btn-danger" (click)="onDelete(customer.customerId)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
