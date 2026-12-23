@@ -16,8 +16,22 @@
             class="form-control"
             placeholder="Enter customer name"
             [(ngModel)]="customerObj.customerName"
+            #customerName="ngModel"
             required
+            minlength="3"
+            maxlength="6"
           />
+          {{ customerName.errors | json }}
+          ---is touched : {{ customerName.touched }}
+          @if (customerName.touched || isSubmitted) {
+            <div class="text-danger">
+              @if (customerName.errors?.['required']) {
+                <span>Name is required</span>
+              } @else if (customerName.errors?.['minlength']) {
+                <span>name length is 3 chars</span>
+              }
+            </div>
+          }
         </div>
 
         <div class="mb-3">
@@ -29,8 +43,19 @@
             class="form-control"
             placeholder="Enter city"
             [(ngModel)]="customerObj.customerCity"
+            #customerCity="ngModel"
             required
+            minlength="3"
           />
+          @if (customerCity.touched || isSubmitted) {
+            <div class="text-danger">
+              @if (customerCity.errors?.['required']) {
+                <span>City is required</span>
+              } @else if (customerCity.errors?.['minlength']) {
+                <span>city min chars is 3</span>
+              }
+            </div>
+          }
         </div>
 
         <div class="mb-3">
@@ -42,8 +67,24 @@
             class="form-control"
             placeholder="Enter mobile number"
             [(ngModel)]="customerObj.mobileNo"
+            #mobileNo="ngModel"
             required
+            minlength="10"
+            maxlength="10"
+            pattern="^[6-9][0-9]{9}$"
           />
+          @if (mobileNo.touched || isSubmitted) {
+            <div class="text-danger">
+              @if (mobileNo.errors?.['required']) {
+                <span>mobile number is required</span>
+              } @else if (mobileNo.errors?.['minlength']) {
+                <span>Min length is 10</span>
+              } @else if (mobileNo.errors?.['pattern']) {
+                <span>Numbers only allowed</span>
+              }
+            </div>
+            {{ mobileNo.errors | json }}
+          }
         </div>
 
         <div class="mb-4">
@@ -55,21 +96,47 @@
             class="form-control"
             placeholder="Enter email address"
             [(ngModel)]="customerObj.email"
+            #email="ngModel"
             required
+            /* email */
+            pattern="^[a-zA-Z0-9._%+]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
           />
+          @if (email.touched || isSubmitted) {
+            <div class="text-danger">
+              @if (email.errors?.['required']) {
+                <span>emai is required</span>
+              }
+              <!-- @else if (email.errors?.['email']) {
+                <span>Enter valid email</span>
+              } -->
+              @else if (email.errors?.['pattern']) {
+                <span>Enter valid email</span>
+              }
+            </div>
+            {{ email.errors | json }}
+          }
         </div>
 
         <div class="d-flex justify-content-end gap-2">
           <button type="reset" class="btn btn-outline-secondary" (click)="onClear()">Clear</button>
           @if (customerObj.customerId == 0) {
-            <button type="submit" class="btn btn-primary" (click)="onCreatecustomer()">
+            <button type="submit" class="btn btn-primary" (click)="onCreatecustomer(customerform)">
               Create Customer
             </button>
+             <!-- <button type="submit" class="btn btn-primary" [disabled]="customerform.invalid" (click)="onCreatecustomer(customerform)">
+              Create Customer
+            </button> -->
+           --is valid : {{customerform.valid}}
           } @else {
-            <button type="submit" [disabled]="customerform.pristine" class="btn btn-warning" (click)="onUpdatecustomer()">
+            <button
+              type="submit"
+              [disabled]="customerform.pristine"
+              class="btn btn-warning"
+              (click)="onUpdatecustomer()"
+            >
               update Customer
             </button>
-            --is pristine : {{customerform.pristine}}
+            --is pristine : {{ customerform.pristine }}
           }
         </div>
       </form>
