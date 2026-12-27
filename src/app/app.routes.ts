@@ -6,6 +6,7 @@ import { NgClassAttributeDirective } from './components/ng-class-attribute-direc
 import { NgStyleAttributeDirective } from './components/ng-style-attribute-directive/ng-style-attribute-directive';
 import { TemplateForm } from './components/template-form/template-form';
 import { TemplateCreateCustomer } from './components/template-create-customer/template-create-customer';
+import { ReactiveForm } from './components/reactive-form/reactive-form';
 
 export const routes: Routes = [
   {
@@ -33,9 +34,13 @@ export const routes: Routes = [
     path: 'template-form',
     component: TemplateForm,
   },
-   {
+  {
     path: 'template-create-customer',
     component: TemplateCreateCustomer,
+  },
+  {
+    path: 'reactive-form',
+    component: ReactiveForm,
   },
 
   {

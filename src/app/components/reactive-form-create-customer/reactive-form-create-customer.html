@@ -1,0 +1,137 @@
+<div class="container py-4">
+  <div class="customer-form card mx-auto">
+    <div class="card-header d-flex justify-content-between">
+      <h2 class="h5 mb-0">Create New Customer</h2>
+      <button class="btn btn-warning" (click)="onCloseForm()">Close</button>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="customerForm">
+        <div class="mb-3">
+          <label for="customerName" class="form-label">Customer Name</label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            class="form-control"
+            placeholder="Enter customer name"
+            formControlName="customerName"
+          />
+          @if (customerForm.get('customerName')?.touched) {
+            <div class="text-danger">
+              @if (customerForm.get('customerName')?.errors?.['required']) {
+                <span>Customer name is required</span>
+              } @else if (customerForm.get('customerName')?.errors?.['minlength']) {
+                <span>Min length is 3</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="customerCity" class="form-label">Customer City</label>
+          <input
+            id="customerCity"
+            name="customerCity"
+            type="text"
+            class="form-control"
+            placeholder="Enter city"
+            formControlName="customerCity"
+          />
+          @if (customerForm.get('customerCity')?.touched) {
+            <div class="text-danger">
+              @if (customerForm.get('customerCity')?.errors?.['required']) {
+                <span>City is required</span>
+              } @else if (customerForm.get('customerCity')?.errors?.['minlength']) {
+                <span>City is min length is 3</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="mobileNo" class="form-label">Mobile Number</label>
+          <input
+            id="mobileNo"
+            name="mobileNo"
+            type="tel"
+            class="form-control"
+            placeholder="Enter mobile number"
+            formControlName="mobileNo"
+            maxlength="10"
+          />
+          @if (customerForm.get('mobileNo')?.touched) {
+            <div class="text-danger">
+              @if (customerForm.get('mobileNo')?.errors?.['required']) {
+                <span>Mobile no is required</span>
+              } @else if (customerForm.get('mobileNo')?.errors?.['minlength']) {
+                <span>Min legth is 3</span>
+              } @else if (customerForm.get('mobileNo')?.errors?.['pattern']) {
+                <span>Enter numbers only and start with 6 to 9</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="text"
+            class="form-control"
+            placeholder="Enter email address"
+            formControlName="email"
+          />
+          @if (customerForm.get('email')?.touched) {
+            <div class="text-danger">
+              @if (customerForm.get('email')?.errors?.['required']) {
+                <span>Email is required</span>
+              } @else if (customerForm.get('email')?.errors?.['pattern']) {
+                <span>Enter valid email</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="reset" class="btn btn-outline-secondary" (click)="onClear()">Clear</button>
+          @if (customerForm.get('customerId')?.value == 0 || isNewCreate) {
+            <!-- <button type="submit" class="btn btn-primary" (click)="createCustomer(customerForm)" [disabled]="customerForm.invalid">
+              Create Customer
+            </button> -->
+            <button type="submit" class="btn btn-primary"  (click)="createCustomer(customerForm)">
+              Create Customer
+            </button>
+            --is valid : {{customerForm.valid}}
+          } @else {
+            <button
+              type="submit"
+              [disabled]="customerForm.pristine"
+              class="btn btn-warning"
+              (click)="onUpdatecustomer()"
+            >
+              update Customer
+            </button>
+            --is pristine : {{ customerForm.pristine }}
+          }
+        </div>
+      </form>
+    </div>
+    <!-- <form [formGroup]="customerForm1">
+      <input type="text" formControlName="customerName" />
+
+      <div formArrayName="mobileNumbers">
+        @for (mobile of mobileNumbers.controls; track $index) {
+          <div>
+            <input type="text" [formControlName]="$index" />
+
+            <button type="button" (click)="removeMobileNumber($index)">Remove</button>
+          </div>
+        }
+      </div>
+
+      <button type="button" (click)="addMobileNumber()">Add Mobile Number</button>
+    </form> -->
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="card" [ngClass]="isFormVisible ? 'col-8' : 'col-12'">
+    <div class="card-header bg-warning d-flex justify-content-between">
+      <label for="">Customer List</label>
+      <button for="" class="btn btn-secondary" (click)="showForm()">Create new customer</button>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>customerName</th>
+            <th>customerCity</th>
+            <th>mobileNo</th>
+            <th>email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of customerListArr(); track $index) {
+            <tr>
+              <td>{{ customer.customerName }}</td>
+              <td>{{ customer.customerCity }}</td>
+              <td>{{ customer.mobileNo }}</td>
+              <td>{{ customer.email }}</td>
+              <td>
+                <button class="btn btn-warning" (click)="onEdit(customer)">Edit</button>
+                <button class="btn btn-danger" (click)="onDelete(customer.customerId)">
+                  Delete
+                </button>
+              </td>
+              <td></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  @if (isFormVisible) {
+    <div class="card col-4">
+      <div class="card-header bg-warning d-flex justify-content-between">
+        <label for="">Customer Form</label>
+        <!-- <button class="btn btn-warning" (click)="onCloseForm()">Go back</button> -->
+      </div>
+      <div class="card-body">
+        <app-reactive-form-create-customer
+          (onGetCustomers)="getCustomers()"
+          (closeForm)="onCloseForm()"
+          [customerChildObj]="customerObj"
+          [isNewFormChild]="isNewForm"
+        ></app-reactive-form-create-customer>
+      </div>
+    </div>
+  }
+</div>
