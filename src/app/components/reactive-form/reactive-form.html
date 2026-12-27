@@ -2,7 +2,7 @@
   <div class="card" [ngClass]="isFormVisible ? 'col-8' : 'col-12'">
     <div class="card-header bg-warning d-flex justify-content-between">
       <label for="">Customer List</label>
-      <button for="" class="btn btn-secondary" (click)="showForm()">Create customer</button>
+      <button for="" class="btn btn-secondary" (click)="showForm()">Create new customer</button>
     </div>
     <div class="card-body">
       <table class="table table-bordered">
@@ -46,6 +46,7 @@
           (onGetCustomers)="getCustomers()"
           (closeForm)="onCloseForm()"
           [customerChildObj]="customerObj"
+          [isNewFormChild]="isNewForm"
         ></app-reactive-form-create-customer>
       </div>
     </div>

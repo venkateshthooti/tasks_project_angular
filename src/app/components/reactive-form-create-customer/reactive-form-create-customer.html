@@ -1,8 +1,8 @@
 <div class="container py-4">
   <div class="customer-form card mx-auto">
     <div class="card-header d-flex justify-content-between">
-      <h2 class="h5 mb-0">Create Customer</h2>
-           <button class="btn btn-warning" (click)="onCloseForm()">Close</button>
+      <h2 class="h5 mb-0">Create New Customer</h2>
+      <button class="btn btn-warning" (click)="onCloseForm()">Close</button>
     </div>
 
     <div class="card-body">
@@ -16,21 +16,16 @@
             class="form-control"
             placeholder="Enter customer name"
             formControlName="customerName"
-            required
-            minlength="3"
-            /* maxlength="6" */
           />
-          <!-- {{ customerName.errors }}
-          ---is touched : {{ customerName.touched }}
-          @if (customerName.touched ) {
+          @if (customerForm.get('customerName')?.touched) {
             <div class="text-danger">
-              @if (customerName.errors?.['required']) {
-                <span>Name is required</span>
-              } @else if (customerName.errors?.['minlength']) {
-                <span>name length is 3 chars</span>
+              @if (customerForm.get('customerName')?.errors?.['required']) {
+                <span>Customer name is required</span>
+              } @else if (customerForm.get('customerName')?.errors?.['minlength']) {
+                <span>Min length is 3</span>
               }
             </div>
-          } -->
+          }
         </div>
 
         <div class="mb-3">
@@ -42,18 +37,16 @@
             class="form-control"
             placeholder="Enter city"
             formControlName="customerCity"
-            required
-            minlength="3"
           />
-          <!-- @if (customerCity.touched ) {
+          @if (customerForm.get('customerCity')?.touched) {
             <div class="text-danger">
-              @if (customerCity.errors?.['required']) {
+              @if (customerForm.get('customerCity')?.errors?.['required']) {
                 <span>City is required</span>
-              } @else if (customerCity.errors?.['minlength']) {
-                <span>city min chars is 3</span>
+              } @else if (customerForm.get('customerCity')?.errors?.['minlength']) {
+                <span>City is min length is 3</span>
               }
             </div>
-          } -->
+          }
         </div>
 
         <div class="mb-3">
@@ -65,23 +58,19 @@
             class="form-control"
             placeholder="Enter mobile number"
             formControlName="mobileNo"
-            required
-            minlength="10"
             maxlength="10"
-            pattern="^[6-9][0-9]{9}$"
           />
-          <!-- @if (mobileNo.touched ) {
+          @if (customerForm.get('mobileNo')?.touched) {
             <div class="text-danger">
-              @if (mobileNo.errors?.['required']) {
-                <span>mobile number is required</span>
-              } @else if (mobileNo.errors?.['minlength']) {
-                <span>Min length is 10</span>
-              } @else if (mobileNo.errors?.['pattern']) {
-                <span>Numbers only allowed</span>
+              @if (customerForm.get('mobileNo')?.errors?.['required']) {
+                <span>Mobile no is required</span>
+              } @else if (customerForm.get('mobileNo')?.errors?.['minlength']) {
+                <span>Min legth is 3</span>
+              } @else if (customerForm.get('mobileNo')?.errors?.['pattern']) {
+                <span>Enter numbers only and start with 6 to 9</span>
               }
             </div>
-            
-          } -->
+          }
         </div>
 
         <div class="mb-4">
@@ -93,36 +82,29 @@
             class="form-control"
             placeholder="Enter email address"
             formControlName="email"
-            required
-            pattern="^[a-zA-Z0-9._%+]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
           />
-          <!-- @if (email.touched ) {
+          @if (customerForm.get('email')?.touched) {
             <div class="text-danger">
-              @if (email.errors?.['required']) {
-                <span>emai is required</span>
-              }
-              @else if (email.errors?.['email']) {
+              @if (customerForm.get('email')?.errors?.['required']) {
+                <span>Email is required</span>
+              } @else if (customerForm.get('email')?.errors?.['pattern']) {
                 <span>Enter valid email</span>
               }
-              @else if (email.errors?.['pattern']) {
-                <span>Enter valid email</span>
-              }
-            </div>        
-          } -->
+            </div>
+          }
         </div>
 
         <div class="d-flex justify-content-end gap-2">
-          <button type="reset" class="btn btn-outline-secondary" >Clear</button>
-          @if (customerForm.get('customerId')?.value==0) {
-            <button type="submit" class="btn btn-primary" (click)="createCustomer()">
-              Create Customer
-            </button>
-             <!-- <button type="submit" class="btn btn-primary"  (click)="onCreatecustomer(customerform)">
+          <button type="reset" class="btn btn-outline-secondary" (click)="onClear()">Clear</button>
+          @if (customerForm.get('customerId')?.value == 0 || isNewCreate) {
+            <!-- <button type="submit" class="btn btn-primary" (click)="createCustomer(customerForm)" [disabled]="customerForm.invalid">
               Create Customer
             </button> -->
-           <!-- --is valid : {{customerform.valid}} -->
-          } 
-          @else {
+            <button type="submit" class="btn btn-primary"  (click)="createCustomer(customerForm)">
+              Create Customer
+            </button>
+            --is valid : {{customerForm.valid}}
+          } @else {
             <button
               type="submit"
               [disabled]="customerForm.pristine"
@@ -131,12 +113,12 @@
             >
               update Customer
             </button>
-            <!-- --is pristine : {{ customerform.pristine }} -->
+            --is pristine : {{ customerForm.pristine }}
           }
         </div>
       </form>
     </div>
-    <!-- <form [formGroup]="customerForm">
+    <!-- <form [formGroup]="customerForm1">
       <input type="text" formControlName="customerName" />
 
       <div formArrayName="mobileNumbers">

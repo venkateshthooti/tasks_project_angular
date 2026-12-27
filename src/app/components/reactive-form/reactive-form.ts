@@ -18,6 +18,7 @@ export class ReactiveForm {
   isFormVisible: boolean = false;
 
   customerObj: any = {};
+  isNewForm?:boolean;
 
   constructor() {
     this.getCustomers();
@@ -47,6 +48,7 @@ export class ReactiveForm {
       mobileNo: '',
       email: '',
     };
+    this.isNewForm=true
   }
 
   onCloseForm() {
@@ -57,26 +59,29 @@ export class ReactiveForm {
     debugger;
     this.isFormVisible = true;
     this.customerObj = customerEditObj;
+    this.isNewForm=false
   }
 
   onDelete(custId: number) {
+
     debugger;
-    const isDelete = confirm('Are you sure you want to delete');
+    const isDelete= confirm("Are you sure you want to delete")
     if (isDelete) {
-      this.http
-        .delete('https://api.freeprojectapi.com/api/CarRentalApp/DeletCustomerById?id=' + custId)
-        .subscribe({
-          next: (res: any) => {
-            debugger;
-            if (res.result) {
-              alert('Deleted record successfully');
-              this.getCustomers();
-            } else {
-              alert(res.message);
-            }
-          },
-          error: (err: HttpErrorResponse) => {},
-        });
-    }
+          this.http
+      .delete('https://api.freeprojectapi.com/api/CarRentalApp/DeletCustomerById?id=' + custId)
+      .subscribe({
+        next: (res: any) => {
+          debugger;
+          if (res.result) {
+            alert('Deleted record successfully');
+            this.getCustomers();
+          } else {
+            alert(res.message);
+          }
+        },
+        error: (err: HttpErrorResponse) => {},
+      });
   }
+    }
+
 }
